@@ -1,8 +1,14 @@
 #include <stdio.h>
+#include <string.h>
 #define BIRU  "\033[1;34m"
 #define CYAN "\033[1;36m"
 #define RED "\033[1;31m"
 #define hapus "\033[0m"
+struct Mahasiswa {
+    char nama[100];
+    char nim[20];
+    char jurusan[50];
+};
 void tampilPilihan(){
     printf("1. Sangat tidak setuju\n");
     printf("2. Tidak setuju\n");
@@ -36,9 +42,26 @@ void tampilHasil(int skor_ttl){
 }
 int main(){
     int skor1, skor2, skor3, skor4, skor5, skor6, skor_ttl,jwb1,jwb2,jwb3,jwb4,jwb5,jwb6;
+    struct Mahasiswa mhs;
+    FILE *file;
+
+    printf("======================================\n");
+    printf("          IDENTITAS PENGGUNA          \n");
+    printf("======================================\n");
+    printf("Masukkan nama    : ");
+    fgets(mhs.nama, sizeof(mhs.nama), stdin);
+    mhs.nama[strcspn(mhs.nama, "\n")] = '\0';
+    printf("Masukkan NIM     : ");
+    fgets(mhs.nim, sizeof(mhs.nim), stdin);
+    mhs.nim[strcspn(mhs.nim, "\n")] = '\0';
+    printf("Masukkan jurusan : ");
+    fgets(mhs.jurusan, sizeof(mhs.jurusan), stdin);
+    mhs.jurusan[strcspn(mhs.jurusan, "\n")] = '\0';
+    printf("\n");
+
     printf(BIRU);
     printf("**************************************\n");
-    printf("*              CELLA                 *\n");
+    printf("*          SABAS DIGITAL             *\n");
     printf("**************************************\n");
     printf("Tidak ada jawaban benar atau salah. Mohon isi seluruh pertanyaan sesuai kondisi anda yang sebenarnya\n");
     printf("Smartphone adalah hal terpenting dalam hidup saya\n");
@@ -66,6 +89,25 @@ int main(){
     jwb6 = bacaJawaban();
     skor6 = jwb6;
     skor_ttl =skor1+skor2+skor3+skor4+skor5+skor6;
+    file = fopen("hasil_mhs.txt", "a");
+    if (file != NULL) {
+    fprintf(file, "====================================\n");
+    fprintf(file, "IDENTITAS PENGGUNA\n");
+    fprintf(file, "Nama    : %s\n", mhs.nama);
+    fprintf(file, "NIM     : %s\n", mhs.nim);
+    fprintf(file, "Jurusan : %s\n", mhs.jurusan);
+    fprintf(file, "Skor    : %d\n", skor_ttl);
+    if (skor_ttl < 21) {
+        fprintf(file, "Risiko  : Rendah\n");
+    } else {
+        fprintf(file, "Risiko  : Tinggi\n");
+    }
+    fprintf(file, "====================================\n\n");
+    fclose(file);
+    printf("\nData berhasil disimpan!\n");
+    } else {
+    printf("\nGagal menyimpan data!\n");
+    }
     printf(hapus);
     tampilHasil(skor_ttl);
     return 0;
