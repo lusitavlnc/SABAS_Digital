@@ -67,6 +67,54 @@ void sortingData(struct Mahasiswa data[], int jumlah){
         printf("Skor  : %d\n", data[i].skor);
     }
 }
+
+void searchingData() {
+    FILE *file;
+    char nimCari[20];
+    char baris[200];
+    char data[1200];
+    char kunci[40];
+    int ditemukan = 0;
+
+    printf("\n========== SEARCHING DATA ==========\n");
+    printf("Masukkan NIM yang ingin dicari: ");
+    scanf("%19s", nimCari);
+
+    sprintf(kunci, "NIM     : %s", nimCari);
+
+    file = fopen("hasil_mhs.txt", "r");
+
+    if (file == NULL) {
+        printf("File tidak ditemukan!\n");
+        return;
+    }
+
+    data[0] = '\0';
+
+    while (fgets(baris, sizeof(baris), file) != NULL) {
+
+        if (strncmp(baris, "====================================", 36) == 0) {
+
+            if (strstr(data, kunci) != NULL) {
+                printf("\nData ditemukan!\n");
+                printf("%s", data);
+                ditemukan = 1;
+            }
+
+            data[0] = '\0';
+
+        } else {
+            strcat(data, baris);
+        }
+    }
+
+    fclose(file);
+
+    if (!ditemukan) {
+        printf("\nData dengan NIM %s tidak ditemukan.\n", nimCari);
+    }
+}
+
 int main(){
     int skor1, skor2, skor3, skor4, skor5, skor6, skor_ttl,jwb1,jwb2,jwb3,jwb4,jwb5,jwb6;
     struct Mahasiswa mhs;

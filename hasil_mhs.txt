@@ -7,3 +7,21 @@ Skor    : 26
 Risiko  : Tinggi
 ====================================
 
+====================================
+IDENTITAS PENGGUNA
+Nama    : Marcella
+NIM     : 3002939841
+Jurusan : dp
+Skor    : 17
+Risiko  : Rendah
+====================================
+
+====================================
+IDENTITAS PENGGUNA
+Nama    : Lusita
+NIM     : 3002845015
+Jurusan : dp
+Skor    : 22
+Risiko  : Tinggi
+====================================
+
