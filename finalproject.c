@@ -8,6 +8,7 @@ struct Mahasiswa {
     char nama[100];
     char nim[20];
     char jurusan[50];
+    int skor;
 };
 void tampilPilihan(){
     printf("1. Sangat tidak setuju\n");
@@ -39,6 +40,32 @@ void tampilHasil(int skor_ttl){
         printf(RED"Risiko adiksi terhadap aplikasi smartphone anda tinggi\n");
     } 
     printf("*********************************************************************\n");
+}
+void sortingData(struct Mahasiswa data[], int jumlah){
+    int i, j;
+    struct Mahasiswa sementara;
+
+    for(i = 0; i < jumlah - 1; i++){
+        for(j = 0; j < jumlah - i - 1; j++){
+
+            if(data[j].skor < data[j+1].skor){
+
+                sementara = data[j];
+                data[j] = data[j+1];
+                data[j+1] = sementara;
+            }
+        }
+    }
+    printf("\n==========HASIL SORTING==========\n");
+    printf("Data berhasil diurutkan berdasarkan skor tertinggi\n");
+
+    for(i = 0; i < jumlah; i++){
+        printf("\nData ke-%d\n", i+1);
+        printf("Nama  : %s\n", data[i].nama);
+        printf("NIM  : %s\n", data[i].nim);
+        printf("Jurusan  : %s\n", data[i].jurusan);
+        printf("Skor  : %d\n", data[i].skor);
+    }
 }
 int main(){
     int skor1, skor2, skor3, skor4, skor5, skor6, skor_ttl,jwb1,jwb2,jwb3,jwb4,jwb5,jwb6;
