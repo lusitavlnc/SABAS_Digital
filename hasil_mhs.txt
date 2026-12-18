@@ -1,0 +1,9 @@
+====================================
+IDENTITAS PENGGUNA
+Nama    : tara
+NIM     : 3002776895
+Jurusan : digital psychology
+Skor    : 26
+Risiko  : Tinggi
+====================================
+
