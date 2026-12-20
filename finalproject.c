@@ -115,6 +115,57 @@ void searchingData() {
     }
 }
 
+
+int tampilMenu() {
+    int pilihan;
+
+    printf("\n");
+    printf("====================================\n");
+    printf("             MENU UTAMA             \n");
+    printf("====================================\n");
+    printf("1. Isi Kuesioner SABAS\n");
+    printf("2. Sorting Data Mahasiswa\n");
+    printf("3. Searching Data Mahasiswa\n");
+    printf("4. Keluar\n");
+    printf("====================================\n");
+
+    printf("Pilih menu: ");
+    scanf("%d", &pilihan);
+
+    return pilihan;
+}
+
+
+void jalankanMenu() {
+    int pilihan;
+
+    do {
+        pilihan = tampilMenu();
+
+        switch (pilihan) {
+            case 1:
+                printf("Kuesioner SABAS dipilih.\n");
+                break;
+
+            case 2:
+                printf("Sorting dipilih.\n");
+                break;
+
+            case 3:
+                searchingData();
+                break;
+
+            case 4:
+                printf("Terima kasih!\n");
+                break;
+
+            default:
+                printf("Pilihan tidak valid!\n");
+        }
+
+    } while (pilihan != 4);
+}
+
 int main(){
     int skor1, skor2, skor3, skor4, skor5, skor6, skor_ttl,jwb1,jwb2,jwb3,jwb4,jwb5,jwb6;
     struct Mahasiswa mhs;
