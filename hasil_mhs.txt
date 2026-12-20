@@ -25,3 +25,21 @@ Skor    : 22
 Risiko  : Tinggi
 ====================================
 
+====================================
+IDENTITAS PENGGUNA
+Nama    : alek
+NIM     : 3002739792
+Jurusan : dp
+Skor    : 6
+Risiko  : Rendah
+====================================
+
+====================================
+IDENTITAS PENGGUNA
+Nama    : lusi
+NIM     : 3002845015
+Jurusan : dp
+Skor    : 6
+Risiko  : Rendah
+====================================
+

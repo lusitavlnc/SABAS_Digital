@@ -10,6 +10,7 @@ struct Mahasiswa {
     char jurusan[50];
     int skor;
 };
+void isiKuesioner();
 void tampilPilihan(){
     printf("1. Sangat tidak setuju\n");
     printf("2. Tidak setuju\n");
@@ -115,6 +116,55 @@ void searchingData() {
     }
 }
 
+int bacaData(struct Mahasiswa data[], int maksimal) {
+    FILE *file;
+    char baris[200];
+    struct Mahasiswa sementara = {"", "", "", 0};
+    int jumlah = 0;
+
+    file = fopen("hasil_mhs.txt", "r");
+
+    if (file == NULL) {
+        printf("File data tidak ditemukan!\n");
+        return 0;
+    }
+
+    while (fgets(baris, sizeof(baris), file) != NULL) {
+
+        if (strncmp(baris, "Nama    : ", 10) == 0) {
+            sscanf(baris, "Nama    : %99[^\n]", sementara.nama);
+        }
+
+        else if (strncmp(baris, "NIM     : ", 10) == 0) {
+            sscanf(baris, "NIM     : %19[^\n]", sementara.nim);
+        }
+
+        else if (strncmp(baris, "Jurusan : ", 10) == 0) {
+            sscanf(baris, "Jurusan : %49[^\n]", sementara.jurusan);
+        }
+
+        else if (strncmp(baris, "Skor    : ", 10) == 0) {
+            sscanf(baris, "Skor    : %d", &sementara.skor);
+        }
+
+        else if (strncmp(baris, "====================================", 36) == 0) {
+
+            if (sementara.nim[0] != '\0' && jumlah < maksimal) {
+                data[jumlah] = sementara;
+                jumlah++;
+            }
+
+            sementara.nama[0] = '\0';
+            sementara.nim[0] = '\0';
+            sementara.jurusan[0] = '\0';
+            sementara.skor = 0;
+        }
+    }
+
+    fclose(file);
+
+    return jumlah;
+}
 
 int tampilMenu() {
     int pilihan;
@@ -130,43 +180,51 @@ int tampilMenu() {
     printf("====================================\n");
 
     printf("Pilih menu: ");
-    scanf("%d", &pilihan);
+scanf("%d", &pilihan);
+getchar();
 
-    return pilihan;
+return pilihan;
 }
 
 
 void jalankanMenu() {
     int pilihan;
+    struct Mahasiswa data[100];
+    int jumlah;
 
     do {
         pilihan = tampilMenu();
 
         switch (pilihan) {
-            case 1:
-                printf("Kuesioner SABAS dipilih.\n");
-                break;
+    case 1:
+        isiKuesioner();
+        break;
 
-            case 2:
-                printf("Sorting dipilih.\n");
-                break;
+    case 2:
+    jumlah = bacaData(data, 100);
+    if (jumlah > 0) {
+        sortingData(data, jumlah);
+    } else {
+        printf("Belum ada data mahasiswa!\n");
+    }
+    break;
 
-            case 3:
-                searchingData();
-                break;
+    case 3:
+        searchingData();
+        break;
 
-            case 4:
-                printf("Terima kasih!\n");
-                break;
+    case 4:
+        printf("Terima kasih!\n");
+        break;
 
-            default:
-                printf("Pilihan tidak valid!\n");
-        }
+    default:
+        printf("Pilihan tidak valid!\n");
+    }
 
     } while (pilihan != 4);
 }
 
-int main(){
+void isiKuesioner(){
     int skor1, skor2, skor3, skor4, skor5, skor6, skor_ttl,jwb1,jwb2,jwb3,jwb4,jwb5,jwb6;
     struct Mahasiswa mhs;
     FILE *file;
@@ -236,6 +294,9 @@ int main(){
     }
     printf(hapus);
     tampilHasil(skor_ttl);
+}
+
+int main() {
+    jalankanMenu();
     return 0;
 }
-//tes
