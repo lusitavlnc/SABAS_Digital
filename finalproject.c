@@ -4,6 +4,10 @@
 #define CYAN "\033[1;36m"
 #define RED "\033[1;31m"
 #define hapus "\033[0m"
+#define HIJAU  "\033[1;32m"
+#define KUNING "\033[1;33m"
+#define UNGU   "\033[1;35m"
+
 struct Mahasiswa {
     char nama[100];
     char nim[20];
@@ -12,35 +16,40 @@ struct Mahasiswa {
 };
 void isiKuesioner();
 void tampilPilihan(){
+    printf(CYAN); 
     printf("1. Sangat tidak setuju\n");
     printf("2. Tidak setuju\n");
     printf("3. Agak tidak setuju\n");
     printf("4. Agak setuju\n");
     printf("5. Setuju\n");
     printf("6. Sangat setuju\n");
+    printf(hapus); 
 }
 int bacaJawaban(){
     int jwb;
     do{
-        printf("(1/2/3/4/5/6): ");
+        printf(KUNING"(1/2/3/4/5/6): "hapus);
         scanf("%d",&jwb);
         if (jwb<1||jwb>6){
-            printf("Angka yang anda masukkan tidak valid.\n");
+            printf(RED"Angka yang anda masukkan tidak valid.\n"hapus);
         }
     }while (jwb<1||jwb>6);
     return jwb;
 }
 void tampilHasil(int skor_ttl){
+    printf(BIRU);
     printf("\n");
-    printf("*********************************************************************");
-    printf("*                          HASIL                                    *");
-    printf("*********************************************************************");
+    printf("*********************************************************************\n");
+    printf("*                          HASIL                                    *\n");
+    printf("*********************************************************************\n");
     if (skor_ttl<21){
         printf(CYAN"Risiko adiksi terhadap aplikasi smartphone anda rendah ^-^ yeayyy\n");
     }else{
         printf(RED"Risiko adiksi terhadap aplikasi smartphone anda tinggi\n");
     } 
+    printf(BIRU);
     printf("*********************************************************************\n");
+    printf(hapus);
 }
 void sortingData(struct Mahasiswa data[], int jumlah){
     int i, j;
@@ -57,7 +66,7 @@ void sortingData(struct Mahasiswa data[], int jumlah){
             }
         }
     }
-    printf("\n==========HASIL SORTING==========\n");
+    printf(UNGU"\n==========HASIL SORTING==========\n"hapus);
     printf("Data berhasil diurutkan berdasarkan skor tertinggi\n");
 
     for(i = 0; i < jumlah; i++){
@@ -77,7 +86,7 @@ void searchingData() {
     char kunci[40];
     int ditemukan = 0;
 
-    printf("\n========== SEARCHING DATA ==========\n");
+    printf(UNGU"\n========== SEARCHING DATA ==========\n"hapus);
     printf("Masukkan NIM yang ingin dicari: ");
     scanf("%19s", nimCari);
 
@@ -168,7 +177,7 @@ int bacaData(struct Mahasiswa data[], int maksimal) {
 
 int tampilMenu() {
     int pilihan;
-
+    printf(UNGU);
     printf("\n");
     printf("====================================\n");
     printf("             MENU UTAMA             \n");
@@ -179,7 +188,7 @@ int tampilMenu() {
     printf("4. Keluar\n");
     printf("====================================\n");
 
-    printf("Pilih menu: ");
+    printf(KUNING"Pilih menu: "hapus);
 scanf("%d", &pilihan);
 getchar();
 
@@ -228,7 +237,6 @@ void isiKuesioner(){
     int skor1, skor2, skor3, skor4, skor5, skor6, skor_ttl,jwb1,jwb2,jwb3,jwb4,jwb5,jwb6;
     struct Mahasiswa mhs;
     FILE *file;
-
     printf("======================================\n");
     printf("          IDENTITAS PENGGUNA          \n");
     printf("======================================\n");
@@ -248,7 +256,8 @@ void isiKuesioner(){
     printf("*          SABAS DIGITAL             *\n");
     printf("**************************************\n");
     printf("Tidak ada jawaban benar atau salah. Mohon isi seluruh pertanyaan sesuai kondisi anda yang sebenarnya\n");
-    printf("Smartphone adalah hal terpenting dalam hidup saya\n");
+    printf(hapus);
+    printf("\nSmartphone adalah hal terpenting dalam hidup saya\n");
     tampilPilihan();
     jwb1 = bacaJawaban();
     skor1 = jwb1;
