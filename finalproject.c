@@ -42,7 +42,7 @@ void tampilHasil(int skor_ttl){
     printf("*********************************************************************\n");
     printf("*                          HASIL                                    *\n");
     printf("*********************************************************************\n");
-    if (skor_ttl<21){
+    if (skor_ttl<=21){
         printf(CYAN"Risiko adiksi terhadap aplikasi smartphone anda rendah ^-^ yeayyy\n");
     }else{
         printf(RED"Risiko adiksi terhadap aplikasi smartphone anda tinggi\n");
