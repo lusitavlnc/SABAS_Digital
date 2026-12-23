@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <string.h>
+//kode warna untuk tampilan di terminal
 #define BIRU  "\033[1;34m"
 #define CYAN "\033[1;36m"
 #define RED "\033[1;31m"
@@ -7,14 +8,18 @@
 #define HIJAU  "\033[1;32m"
 #define KUNING "\033[1;33m"
 #define UNGU   "\033[1;35m"
-
+//menyimpan data orang
 struct Mahasiswa {
     char nama[100];
     char nim[20];
     char jurusan[50];
     int skor;
+    int umur;
+    char gender [10];
 };
+//deklarasi di awal karena isi function ada di  bawah
 void isiKuesioner();
+//function untuk menampilkan jawaban 1-6
 void tampilPilihan(){
     printf(CYAN); 
     printf("1. Sangat tidak setuju\n");
@@ -25,6 +30,7 @@ void tampilPilihan(){
     printf("6. Sangat setuju\n");
     printf(hapus); 
 }
+//function untuk membaca jawaban, diulang sampai angkanya 1-6
 int bacaJawaban(){
     int jwb;
     do{
@@ -36,6 +42,7 @@ int bacaJawaban(){
     }while (jwb<1||jwb>6);
     return jwb;
 }
+//function untuk menapilkan hasil skor dibawah 21 rendah, 21 keatas tinggi
 void tampilHasil(int skor_ttl){
     printf(BIRU);
     printf("\n");
@@ -51,6 +58,7 @@ void tampilHasil(int skor_ttl){
     printf("*********************************************************************\n");
     printf(hapus);
 }
+//function untuk mengurutkan data dari skor tertinggi  ke terendah dengan Bubble sort
 void sortingData(struct Mahasiswa data[], int jumlah){
     int i, j;
     struct Mahasiswa sementara;
@@ -74,10 +82,12 @@ void sortingData(struct Mahasiswa data[], int jumlah){
         printf("Nama  : %s\n", data[i].nama);
         printf("NIM  : %s\n", data[i].nim);
         printf("Jurusan  : %s\n", data[i].jurusan);
+        printf("Umur  : %d\n", data[i].umur);
+        printf("Gender  : %s\n", data[i].gender);
         printf("Skor  : %d\n", data[i].skor);
     }
 }
-
+//function untuk mecari data berdasarkan NIM
 void searchingData() {
     FILE *file;
     char nimCari[20];
@@ -124,7 +134,7 @@ void searchingData() {
         printf("\nData dengan NIM %s tidak ditemukan.\n", nimCari);
     }
 }
-
+//function untuk membaca data dari file ke array, hasilnya jumlah data
 int bacaData(struct Mahasiswa data[], int maksimal) {
     FILE *file;
     char baris[200];
@@ -156,6 +166,14 @@ int bacaData(struct Mahasiswa data[], int maksimal) {
             sscanf(baris, "Skor    : %d", &sementara.skor);
         }
 
+        else if (strncmp(baris, "Umur    : ", 10) == 0) {      
+            sscanf(baris, "Umur    : %d", &sementara.umur);    
+        }                                                      
+
+        else if (strncmp(baris, "Gender  : ", 10) == 0) {      
+            sscanf(baris, "Gender  : %9s", sementara.gender);  
+        }                                                   
+
         else if (strncmp(baris, "====================================", 36) == 0) {
 
             if (sementara.nim[0] != '\0' && jumlah < maksimal) {
@@ -174,7 +192,39 @@ int bacaData(struct Mahasiswa data[], int maksimal) {
 
     return jumlah;
 }
-
+//function untuk menapilkan semua data urut dari inisial nama A-Z
+void viewData() { //function untuk mengurutkan data berdasarkan inisial nama
+    struct Mahasiswa data[100], sementara;
+    int jumlah = bacaData(data, 100);
+    int i, j;
+    if (jumlah == 0) {
+        printf("No Data\n");
+        return;
+    }
+    for (i = 0; i < jumlah - 1; i++) {
+        for (j = 0; j < jumlah - i - 1; j++) {
+            if (strcasecmp(data[j].nama, data[j+1].nama) > 0) {
+                sementara = data[j];
+                data[j] = data[j+1];
+                data[j+1] = sementara;
+            }
+        }
+    }
+    printf(UNGU"\n========== VIEW DATA BERDASARKAN INISIAL ==========\n"hapus);
+    for (i = 0; i < jumlah; i++) {
+        printf("\nData ke-%d\n", i+1);
+        printf("Nama    : %s\n", data[i].nama);
+        printf("Umur    : %d\n", data[i].umur);
+        printf("Gender  : %s\n", data[i].gender);
+        printf("Skor    : %d\n", data[i].skor);
+        if (data[i].skor < 21) {
+            printf("Risiko  : Rendah\n");
+        } else {
+            printf("Risiko  : Tinggi\n");
+        }
+    }
+}
+//function untuk menampilkan menu dan membaca pilihan user
 int tampilMenu() {
     int pilihan;
     printf(UNGU);
@@ -185,7 +235,8 @@ int tampilMenu() {
     printf("1. Isi Kuesioner SABAS\n");
     printf("2. Sorting Data Mahasiswa\n");
     printf("3. Searching Data Mahasiswa\n");
-    printf("4. Keluar\n");
+    printf("4. View data (urut nama)\n");
+    printf("5. Keluar\n");
     printf("====================================\n");
 
     printf(KUNING"Pilih menu: "hapus);
@@ -195,7 +246,7 @@ getchar();
 return pilihan;
 }
 
-
+//function untuk menjalankan menu terus sampai user memilih keluar
 void jalankanMenu() {
     int pilihan;
     struct Mahasiswa data[100];
@@ -223,6 +274,10 @@ void jalankanMenu() {
         break;
 
     case 4:
+        viewData();
+        break;
+
+    case 5:
         printf("Terima kasih!\n");
         break;
 
@@ -230,9 +285,10 @@ void jalankanMenu() {
         printf("Pilihan tidak valid!\n");
     }
 
-    } while (pilihan != 4);
+    } while (pilihan != 5);
 }
 
+//function untuk mengisi identitas dan kuesioner, lalu disimpan ke file
 void isiKuesioner(){
     int skor1, skor2, skor3, skor4, skor5, skor6, skor_ttl,jwb1,jwb2,jwb3,jwb4,jwb5,jwb6;
     struct Mahasiswa mhs;
@@ -249,6 +305,20 @@ void isiKuesioner(){
     printf("Masukkan jurusan : ");
     fgets(mhs.jurusan, sizeof(mhs.jurusan), stdin);
     mhs.jurusan[strcspn(mhs.jurusan, "\n")] = '\0';
+    do{
+        printf("Masukkan umur :");
+        scanf("%d",&mhs.umur);
+        if (mhs.umur<1||mhs.umur>100){
+            printf(RED"Umur harus 1-100\n"hapus);
+        }
+    }while(mhs.umur<1||mhs.umur>100);
+    do {
+        printf("Masukkan gender(female/male) : ");
+        scanf("%9s", mhs.gender);
+        if (strcmp(mhs.gender, "female") != 0 && strcmp(mhs.gender, "male") != 0) {
+            printf(RED"Gender harus female atau male.\n"hapus);
+        }
+    } while (strcmp(mhs.gender, "female") != 0 && strcmp(mhs.gender, "male") != 0);
     printf("\n");
 
     printf(BIRU);
@@ -289,6 +359,8 @@ void isiKuesioner(){
     fprintf(file, "Nama    : %s\n", mhs.nama);
     fprintf(file, "NIM     : %s\n", mhs.nim);
     fprintf(file, "Jurusan : %s\n", mhs.jurusan);
+    fprintf(file, "Umur    : %d\n", mhs.umur);
+    fprintf(file, "Gender  : %s\n", mhs.gender);
     fprintf(file, "Skor    : %d\n", skor_ttl);
     if (skor_ttl < 21) {
         fprintf(file, "Risiko  : Rendah\n");
