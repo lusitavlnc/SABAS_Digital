@@ -224,6 +224,40 @@ void viewData() { //function untuk mengurutkan data berdasarkan inisial nama
         }
     }
 }
+//function untuk menulis semua data ke file .csv
+void exportData() {
+    struct Mahasiswa data[100];
+    int jumlah = bacaData(data, 100);
+    int i;
+    char nama[100], namaFile[110];
+    FILE *file;
+
+    if (jumlah == 0) {
+        printf("No Data\n");
+        return;
+    }
+    printf("Nama file: ");
+    scanf("%99s", nama);
+    //menambahkan .csv di belakang nama file
+    sprintf(namaFile, "%s.csv", nama);
+    file = fopen(namaFile, "w");
+    if (file == NULL) {
+        printf(RED"Gagal membuat file!\n"hapus);
+        return;
+    }
+    //baris pertama berisi judul kolom
+    fprintf(file, "Nama,Umur,Gender,Skor,Risiko\n");
+    for (i = 0; i < jumlah; i++) {
+        fprintf(file, "%s,%d,%s,%d,", data[i].nama, data[i].umur, data[i].gender, data[i].skor);
+        if (data[i].skor < 21) {
+            fprintf(file, "Rendah\n");
+        } else {
+            fprintf(file, "Tinggi\n");
+        }
+    }
+    fclose(file);
+    printf("Data berhasil ditulis ke file %s!\n", namaFile);
+}
 //function untuk menampilkan menu dan membaca pilihan user
 int tampilMenu() {
     int pilihan;
@@ -236,7 +270,8 @@ int tampilMenu() {
     printf("2. Sorting Data Mahasiswa\n");
     printf("3. Searching Data Mahasiswa\n");
     printf("4. View data (urut nama)\n");
-    printf("5. Keluar\n");
+    printf("5. Export Data\n");
+    printf("6. Keluar\n");
     printf("====================================\n");
 
     printf(KUNING"Pilih menu: "hapus);
@@ -278,14 +313,18 @@ void jalankanMenu() {
         break;
 
     case 5:
-        printf("Terima kasih!\n");
+        exportData();
         break;
+    
+    case 6:
+        printf("Terima kasih!\n");
+        break;    
 
     default:
         printf("Pilihan tidak valid!\n");
     }
 
-    } while (pilihan != 5);
+    } while (pilihan != 6);
 }
 
 //function untuk mengisi identitas dan kuesioner, lalu disimpan ke file
